@@ -1,0 +1,11 @@
+{% extends 'alunos/classes.html' %}
+
+{% block content %}
+<h1>Nova entrada para {{ topic }}</h1>
+
+<form action="{% url 'new_entry' topic.id %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Salvar entrada</button>
+</form>
+{% endblock content %}

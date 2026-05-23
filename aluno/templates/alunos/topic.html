@@ -1,0 +1,22 @@
+{% extends 'alunos/classes.html' %}
+
+{% block content %}
+
+    <h1>Topíco {{ topic }}</h1>
+    <h3>entradas</h3>
+
+    <ul>
+        {% for entrada in entradas %}
+            <li>
+                <p>{{ entrada.date_added }}</p>
+                <p>{{ entrada.text | linebreaks }}</p>
+                <p><a href="{% url 'edit_entry' entrada.id %}">Editar entrada</a></p>
+            </li>
+        {% empty %}
+            <p>Nenhuma entrada encontrada.</p>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'new_entry' topic.id %}">Adicionar nova entrada</a></p>
+
+{% endblock content %}

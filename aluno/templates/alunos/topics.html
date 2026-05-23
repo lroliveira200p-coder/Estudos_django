@@ -1,0 +1,18 @@
+{%extends 'alunos/classes.html'%}
+
+{%block content%}
+<h1>Topicos tema</h1>
+<ul>
+    {% for topic in topics %}
+        <li>
+            <a href="{% url 'topic' topic.id %}">{{ topic }}</a>
+        </li>
+        
+        {% empty %}
+        <p>Sem topicos no sistema</p>
+    {% endfor %}
+
+    <br></br>
+    <a href="{% url 'new_topic' %}">Criar Topico</a>
+</ul>
+{%endblock content%}
